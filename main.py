@@ -1,9 +1,19 @@
-import os
+"""One line from a houseplant that has given up."""
 
-# A houseplant that has given up, revised with extra resignation.
-LINE = "Water me, don't water me — honestly, I'm only here now for the sunlight and the drama."
+from pathlib import Path
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(LINE.strip())
-print(LINE)
+LINE = (
+    "Water me, don't water me — honestly, "
+    "I'm only here now for the sunlight and the drama."
+)
+
+
+def main() -> None:
+    destination = Path("/output/entry.txt")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(LINE, encoding="utf-8")
+    print(LINE.strip())
+
+
+if __name__ == "__main__":
+    main()
